@@ -24,42 +24,15 @@
     @apply min-h-screen;
   }
 
-  /* Headings */
-  h1 {
-    @apply font-heading text-3xl font-semibold tracking-tight;
-  }
-
-  h2 {
-    @apply font-heading text-2xl font-semibold tracking-tight;
-  }
-
+  /* Keep element defaults minimal: sizes, colours and weights live as utilities in the markup. */
+  h1,
+  h2,
   h3 {
-    @apply font-heading text-xl font-semibold;
+    @apply font-heading;
   }
 
-  /* Text */
   p {
-    @apply text-sm leading-relaxed text-brand-muted;
-  }
-
-  small {
-    @apply text-xs text-brand-muted;
-  }
-
-  /* Links */
-  a {
-    @apply text-brand-accent;
-  }
-
-  /* Form defaults */
-  label {
-    @apply text-sm font-medium text-brand-ink;
-  }
-
-  input,
-  select,
-  textarea {
-    @apply w-full rounded-md border border-brand-border bg-white px-3 py-2 text-sm text-brand-ink outline-none focus:border-brand-ink;
+    @apply leading-relaxed;
   }
 
   ::placeholder {
@@ -84,6 +57,11 @@
 
   .card-pad {
     @apply p-4 sm:p-5;
+  }
+
+  /* Form fields */
+  .form-control {
+    @apply w-full rounded-md border border-brand-border bg-white px-3 py-2 text-sm text-brand-ink outline-none focus:border-brand-ink;
   }
 
   /* Buttons */

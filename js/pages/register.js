@@ -14,45 +14,45 @@ export async function registerPage({ mountEl }) {
 
   setPageTitle("Register");
 
-  const mount = mountEl || document.getElementById("appView");
+  const mount = mountEl || document.getElementById("app-view");
   if (!mount) return;
 
   mount.innerHTML = `
     <section class="card card-pad max-w-lg mx-auto">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <h1>Register</h1>
-          <p>You must register with a <strong>@stud.noroff.no</strong> email.</p>
+          <h1 class="text-3xl font-semibold tracking-tight">Register</h1>
+          <p class="text-sm text-brand-muted leading-relaxed">You must register with a <strong>@stud.noroff.no</strong> email.</p>
         </div>
         <a class="btn-secondary hover:no-underline hover:font-semibold" href="#/">← Back</a>
       </div>
 
-      <form id="registerForm" class="mt-4 flex flex-col gap-3">
+      <form id="register-form" class="mt-4 flex flex-col gap-3">
         <div>
-          <label for="name">Username</label>
-          <input id="name" type="text" placeholder="yourname" required />
+          <label class="text-sm font-medium text-brand-ink" for="name">Username</label>
+          <input class="form-control" id="name" type="text" placeholder="yourname" required />
         </div>
 
         <div>
-          <label for="email">Email</label>
-          <input id="email" type="email" placeholder="name@stud.noroff.no" required />
+          <label class="text-sm font-medium text-brand-ink" for="email">Email</label>
+          <input class="form-control" id="email" type="email" placeholder="name@stud.noroff.no" required />
         </div>
 
         <div>
-          <label for="password">Password</label>
-          <input id="password" type="password" placeholder="••••••••" required />
+          <label class="text-sm font-medium text-brand-ink" for="password">Password</label>
+          <input class="form-control" id="password" type="password" placeholder="••••••••" required />
         </div>
 
         <button class="btn-primary" type="submit">Create account</button>
 
-        <p class="text-sm">
-          Already registered? <a href="#/login">Login</a>
+        <p class="text-sm text-brand-muted">
+          Already registered? <a class="text-brand-accent" href="#/login">Login</a>
         </p>
       </form>
     </section>
   `;
 
-  const form = mount.querySelector("#registerForm");
+  const form = mount.querySelector("#register-form");
   form.onsubmit = async (e) => {
     e.preventDefault();
     hideFeedback();

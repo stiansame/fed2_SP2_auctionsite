@@ -67,8 +67,8 @@ test.describe("login", () => {
     await page.locator("#password").fill("wrongpassword");
     await page.getByRole("button", { name: "Login" }).click();
 
-    // login.js -> showFeedback(msg) writes into #feedbackText
-    await expect(page.locator("#feedbackText")).toContainText(
+    // login.js -> showFeedback(msg) writes into #feedback-text
+    await expect(page.locator("#feedback-text")).toContainText(
       "Invalid email or password",
     );
   });

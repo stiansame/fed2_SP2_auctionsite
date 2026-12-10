@@ -5,8 +5,8 @@ import { createRouter } from "../../router.js";
 describe("createRouter", () => {
   beforeEach(() => {
     document.body.innerHTML = `
-      <div id="homeView"></div>
-      <div id="appView" class="hidden"></div>
+      <div id="home-view"></div>
+      <div id="app-view" class="hidden"></div>
     `;
   });
 
@@ -17,13 +17,13 @@ describe("createRouter", () => {
     createRouter([{ path: "/listing/:id", view }]);
 
     await vi.waitFor(() =>
-      expect(document.getElementById("appView").textContent).toContain(
+      expect(document.getElementById("app-view").textContent).toContain(
         "Page not found",
       ),
     );
     expect(view).not.toHaveBeenCalled();
     expect(window.location.hash).toBe("#/finnes-ikke");
-    expect(document.getElementById("homeView").classList).toContain("hidden");
+    expect(document.getElementById("home-view").classList).toContain("hidden");
     expect(document.title).toContain("Page not found");
   });
 

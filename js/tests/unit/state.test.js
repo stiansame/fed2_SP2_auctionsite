@@ -34,8 +34,8 @@ describe("auth state", () => {
 
 describe("showToast", () => {
   it("keeps at most three toasts and closes one at a time", () => {
-    document.body.innerHTML = `<div id="toastRoot"></div>`;
-    const root = document.getElementById("toastRoot");
+    document.body.innerHTML = `<div id="toast-root"></div>`;
+    const root = document.getElementById("toast-root");
     ["a", "b", "c", "d"].forEach((m) => showToast(m, "success", 0));
 
     expect([...root.children].map((el) => el.textContent.trim()[0])).toEqual([

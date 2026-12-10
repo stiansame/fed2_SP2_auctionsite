@@ -6,7 +6,7 @@
  */
 export function showFeedback(message) {
   const box = document.getElementById("feedback");
-  const text = document.getElementById("feedbackText");
+  const text = document.getElementById("feedback-text");
   if (!box || !text) return;
 
   text.textContent = message || "Something went wrong.";
@@ -35,9 +35,9 @@ export function setHomeViewState({
   hasResults = true,
   showEmpty = false,
 } = {}) {
-  const loadingEl = document.getElementById("listingsLoading");
-  const gridEl = document.getElementById("listingsGrid");
-  const emptyEl = document.getElementById("listingsEmpty");
+  const loadingEl = document.getElementById("listings-loading");
+  const gridEl = document.getElementById("listings-grid");
+  const emptyEl = document.getElementById("listings-empty");
 
   if (loadingEl)
     loading
@@ -93,7 +93,7 @@ export function showToast(
   type = "success",
   timeout = 3000,
 ) {
-  const root = document.getElementById("toastRoot");
+  const root = document.getElementById("toast-root");
   if (!root) return;
 
   const el = document.createElement("div");

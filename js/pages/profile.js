@@ -23,7 +23,7 @@ import { listingCardHTML, bidCardHTML } from "../components/listingCard.js";
 export async function profilePage({ params, mountEl }) {
   hideFeedback();
 
-  const mount = mountEl || document.getElementById("appView");
+  const mount = mountEl || document.getElementById("app-view");
   if (!mount) return;
 
   const { user } = getAuth();
@@ -36,8 +36,8 @@ export async function profilePage({ params, mountEl }) {
   if (!activeName) {
     mount.innerHTML = `
       <section class="card card-pad max-w-5xl mx-auto">
-        <h1>Profile</h1>
-        <p>Unable to determine which profile to show.</p>
+        <h1 class="text-3xl font-semibold tracking-tight">Profile</h1>
+        <p class="text-sm text-brand-muted leading-relaxed">Unable to determine which profile to show.</p>
         <a href="#/" class="btn-secondary mt-3 inline-flex hover:no-underline hover:font-semibold">← Back</a>
       </section>
     `;
@@ -47,8 +47,8 @@ export async function profilePage({ params, mountEl }) {
   // Initial skeleton
   mount.innerHTML = `
     <section class="card card-pad max-w-5xl mx-auto">
-      <h1>Profile</h1>
-      <p>Loading profile…</p>
+      <h1 class="text-3xl font-semibold tracking-tight">Profile</h1>
+      <p class="text-sm text-brand-muted leading-relaxed">Loading profile…</p>
     </section>
   `;
 
@@ -116,7 +116,7 @@ export async function profilePage({ params, mountEl }) {
       <section class="card card-pad max-w-5xl mx-auto">
 
         <div class="mb-4 flex items-center justify-between">
-          <h1>Profile</h1>
+          <h1 class="text-3xl font-semibold tracking-tight">Profile</h1>
           <a href="#/" class="btn-secondary hover:no-underline hover:font-semibold">← Back</a>
         </div>
 
@@ -151,7 +151,7 @@ export async function profilePage({ params, mountEl }) {
               isSelf
                 ? `
             <button
-              id="editProfileBtn"
+              id="edit-profile-btn"
               type="button"
               class="absolute -bottom-1 -right-1 h-8 w-8
                      inline-flex items-center justify-center
@@ -176,12 +176,12 @@ export async function profilePage({ params, mountEl }) {
           </div>
 
           <div>
-            <h2 class="text-lg font-semibold">${escapeHtml(name)}</h2>
+            <h2 class="text-lg font-semibold tracking-tight">${escapeHtml(name)}</h2>
             <p class="text-sm text-brand-muted">${escapeHtml(email)}</p>
             ${
               isSelf
                 ? `
-            <p class="mt-1 text-sm font-medium">
+            <p class="mt-1 text-sm font-medium text-brand-muted">
               <span class="inline-flex items-center gap-2 h-9 px-3 rounded-full badge-accent text-sm leading-none">
                 <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4">
                   <path
@@ -202,8 +202,8 @@ export async function profilePage({ params, mountEl }) {
           bio
             ? `
           <div class="mt-6">
-            <h2>Bio</h2>
-            <p>${escapeHtml(bio)}</p>
+            <h2 class="text-2xl font-semibold tracking-tight">Bio</h2>
+            <p class="text-sm text-brand-muted leading-relaxed">${escapeHtml(bio)}</p>
           </div>
         `
             : ""
@@ -242,9 +242,9 @@ export async function profilePage({ params, mountEl }) {
               : ""
           }
           <!-- PANEL: LISTINGS -->
-          <div id="panelListings">
+          <div id="panel-listings">
             <div class="flex items-center justify-between gap-2 mb-3">
-              <h2 class="text-base font-semibold">${isSelf ? "Your listings" : "Listings"}</h2>
+              <h2 class="text-base font-semibold tracking-tight">${isSelf ? "Your listings" : "Listings"}</h2>
             </div>
 
             ${
@@ -262,8 +262,8 @@ export async function profilePage({ params, mountEl }) {
           ${
             isSelf
               ? `
-          <div id="panelWins" class="hidden">
-            <h2 class="text-base font-semibold mb-3">Auctions you've won</h2>
+          <div id="panel-wins" class="hidden">
+            <h2 class="text-base font-semibold mb-3 tracking-tight">Auctions you've won</h2>
             ${
               wins.length
                 ? `
@@ -281,8 +281,8 @@ export async function profilePage({ params, mountEl }) {
           ${
             isSelf
               ? `
-          <div id="panelBids" class="hidden">
-            <h2 class="text-base font-semibold mb-3">Bid history</h2>
+          <div id="panel-bids" class="hidden">
+            <h2 class="text-base font-semibold mb-3 tracking-tight">Bid history</h2>
             ${
               bids.length
                 ? `
@@ -301,14 +301,14 @@ export async function profilePage({ params, mountEl }) {
 
       <!-- Edit modal -->
       <div
-        id="editProfileModal"
+        id="edit-profile-modal"
         class="fixed inset-0 z-50 hidden bg-black/40 flex items-center justify-center"
         aria-modal="true"
         role="dialog"
       >
         <div class="card card-pad w-full max-w-lg mx-4 relative">
           <button
-            id="editModalClose"
+            id="edit-modal-close"
             type="button"
             class="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand-border bg-white text-sm hover:bg-slate-50"
           >
@@ -316,47 +316,47 @@ export async function profilePage({ params, mountEl }) {
             <span class="sr-only">Close</span>
           </button>
 
-          <h2>Edit profile visuals</h2>
+          <h2 class="text-2xl font-semibold tracking-tight">Edit profile visuals</h2>
           <p class="text-sm text-brand-muted mb-4">
             Update your avatar and banner images using direct image URLs.
           </p>
 
-          <form id="editProfileForm" class="flex flex-col gap-4">
+          <form id="edit-profile-form" class="flex flex-col gap-4">
             <div>
-              <label for="modalAvatarInput">Avatar URL</label>
+              <label class="text-sm font-medium text-brand-ink" for="modal-avatar-input">Avatar URL</label>
               <div class="flex gap-2">
                 <input
-                  id="modalAvatarInput"
+                  id="modal-avatar-input"
                   type="url"
                   placeholder="https://example.com/avatar.jpg"
-                  class="flex-1"
+                  class="flex-1 form-control"
                 />
                 <button
                   type="button"
-                  id="modalAvatarAddBtn"
+                  id="modal-avatar-add-btn"
                   class="btn-secondary shrink-0"
                 >
                   Add
                 </button>
               </div>
 
-              <div id="modalAvatarList" class="mt-2 flex flex-col gap-2"></div>
+              <div id="modal-avatar-list" class="mt-2 flex flex-col gap-2"></div>
 
-              <small>Recommended: square image, will be shown as a circle.</small>
+              <small class="text-xs text-brand-muted">Recommended: square image, will be shown as a circle.</small>
             </div>
             <div>
-              <label for="modalBannerUrl">Banner URL</label>
-              <input
-                id="modalBannerUrl"
+              <label class="text-sm font-medium text-brand-ink" for="modal-banner-url">Banner URL</label>
+              <input class="form-control"
+                id="modal-banner-url"
                 type="url"
                 placeholder="https://example.com/banner.jpg"
                 value="${escapeAttr(bannerUrl)}"
               />
-              <small>Recommended: wide image, will be cropped to 16:9.</small>
+              <small class="text-xs text-brand-muted">Recommended: wide image, will be cropped to 16:9.</small>
             </div>
 
             <div class="mt-2 flex justify-end gap-2">
-              <button type="button" id="editModalCancel" class="btn-secondary">
+              <button type="button" id="edit-modal-cancel" class="btn-secondary">
                 Cancel
               </button>
               <button type="submit" class="btn-primary">
@@ -370,9 +370,9 @@ export async function profilePage({ params, mountEl }) {
 
     // ----- Tabs / folders -----
     const tabButtons = mount.querySelectorAll("[data-tab]");
-    const panelListings = mount.querySelector("#panelListings");
-    const panelWins = mount.querySelector("#panelWins");
-    const panelBids = mount.querySelector("#panelBids");
+    const panelListings = mount.querySelector("#panel-listings");
+    const panelWins = mount.querySelector("#panel-wins");
+    const panelBids = mount.querySelector("#panel-bids");
 
     function setActiveTab(name) {
       tabButtons.forEach((btn) => {
@@ -402,14 +402,14 @@ export async function profilePage({ params, mountEl }) {
     setActiveTab("listings");
 
     // ----- Modal wiring -----
-    const editBtn = mount.querySelector("#editProfileBtn");
-    const modal = document.getElementById("editProfileModal");
-    const modalForm = document.getElementById("editProfileForm");
+    const editBtn = mount.querySelector("#edit-profile-btn");
+    const modal = document.getElementById("edit-profile-modal");
+    const modalForm = document.getElementById("edit-profile-form");
 
     // Avatar media list (using setupMediaList)
-    const avatarListEl = modal?.querySelector("#modalAvatarList");
-    const avatarInputEl = modal?.querySelector("#modalAvatarInput");
-    const avatarAddBtn = modal?.querySelector("#modalAvatarAddBtn");
+    const avatarListEl = modal?.querySelector("#modal-avatar-list");
+    const avatarInputEl = modal?.querySelector("#modal-avatar-input");
+    const avatarAddBtn = modal?.querySelector("#modal-avatar-add-btn");
 
     const avatarMedia = setupMediaList({
       listElement: avatarListEl,
@@ -422,8 +422,8 @@ export async function profilePage({ params, mountEl }) {
       modal,
       openButton: editBtn,
       closeButtons: [
-        document.getElementById("editModalClose"),
-        document.getElementById("editModalCancel"),
+        document.getElementById("edit-modal-close"),
+        document.getElementById("edit-modal-cancel"),
       ],
     });
 
@@ -442,7 +442,7 @@ export async function profilePage({ params, mountEl }) {
             : [];
 
         const newAvatar = avatarItems[0] || "";
-        const newBanner = modal.querySelector("#modalBannerUrl").value.trim();
+        const newBanner = modal.querySelector("#modal-banner-url").value.trim();
 
         if (!newAvatar && !newBanner) {
           const msg = "Please enter at least one URL to update.";
@@ -504,10 +504,10 @@ export async function profilePage({ params, mountEl }) {
     showToast(msg, "error");
     mount.innerHTML = `
       <section class="card card-pad max-w-5xl mx-auto">
-        <h1>Hello there.</h1>
-        <p>${escapeHtml(preMsg)}</p>
-        <p><b>${escapeHtml(msg)}</b></p>
-        <p>${escapeHtml(postMsg)}</p>
+        <h1 class="text-3xl font-semibold tracking-tight">Hello there.</h1>
+        <p class="text-sm text-brand-muted leading-relaxed">${escapeHtml(preMsg)}</p>
+        <p class="text-sm text-brand-muted leading-relaxed"><b>${escapeHtml(msg)}</b></p>
+        <p class="text-sm text-brand-muted leading-relaxed">${escapeHtml(postMsg)}</p>
         <a href="#/" class="btn-secondary mt-3 inline-flex hover:no-underline hover:font-semibold">← Back</a>
       </section>
     `;
