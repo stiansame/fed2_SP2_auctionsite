@@ -558,12 +558,13 @@ html {
   font-family: Roboto, Inter, system-ui, Segoe UI, Arial, sans-serif;
   background-color: #F8FAFC;
   color: #0F172A;
-  font-size: 13px;
+  /* Relative size respects the browser's font setting: 81.25% = 13px, 100% = 16px by default. */
+  font-size: 81.25%;
 }
 
-@media (min-width:640px) {
+@media (min-width: 640px) {
   html {
-    font-size: 16px;
+    font-size: 100%;
   }
 }
 
@@ -842,6 +843,7 @@ input:focus,
 }
 
 .btn-secondary {
+  white-space: nowrap;
   border-width: 1px;
   --tw-border-opacity: 1;
   border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
@@ -2100,6 +2102,10 @@ input:focus,
 .hover\:text-white:hover {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.hover\:underline:hover {
+  text-decoration-line: underline;
 }
 
 .hover\:no-underline:hover {

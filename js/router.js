@@ -71,6 +71,24 @@ function setView(path) {
   return { mountEl: appView };
 }
 
+// renderNotFound
+/**
+ * Renders a 404 view for paths that match no route.
+ * @param {HTMLElement | null} mountEl - Mount element for route content.
+ * @returns {void}
+ */
+function renderNotFound(mountEl) {
+  document.title = "Noroff TradeHub | Page not found";
+  if (!mountEl) return;
+  mountEl.innerHTML = `
+    <section class="card card-pad max-w-lg mx-auto text-center">
+      <h1>Page not found</h1>
+      <p class="mt-3">The page you are looking for does not exist or has been moved.</p>
+      <a href="#/" class="mt-6 inline-block font-medium hover:underline">← Listings</a>
+    </section>
+  `;
+}
+
 // createRouter
 /**
  * Sets up the hash-based router and route handling.
@@ -109,7 +127,7 @@ export function createRouter(routes) {
       return;
     }
 
-    navigate("/");
+    renderNotFound(mountEl);
   }
 
   window.addEventListener("hashchange", handleRoute);

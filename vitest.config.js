@@ -7,6 +7,7 @@ export default defineConfig({
       "**/node_modules/**",
       "**test/playwright/**",
       "./js/test/playwright",
+      "js/tests/e2e/**",
     ],
   },
 });

@@ -78,12 +78,11 @@ export function highestBidAmount(listing) {
 
 // --- Toast helpers ---
 
-let toastIdCounter = 0;
-let activeToasts = [];
+const MAX_TOASTS = 3;
 
 // showToast
 /**
- * Shows a transient toast notification.
+ * Shows a transient toast notification. Keeps at most three; the oldest is removed first.
  * @param {string} [message="Success!"] - Toast message text.
  * @param {"success" | "error"} [type="success"] - Toast type for styling.
  * @param {number} [timeout=3000] - Auto-dismiss timeout in milliseconds.
@@ -97,70 +96,42 @@ export function showToast(
   const root = document.getElementById("toastRoot");
   if (!root) return;
 
-  const id = ++toastIdCounter;
+  const el = document.createElement("div");
 
-  activeToasts.push({
-    id,
-    message: String(message ?? ""),
-    type,
-    timeout,
-  });
+  const colorClasses =
+    type === "error"
+      ? "bg-red-100 border-red-300 text-red-900"
+      : "bg-green-100 border-green-300 text-green-900";
 
-  // keep only the last 3 toasts
-  if (activeToasts.length > 3) {
-    activeToasts = activeToasts.slice(-3);
+  el.className = `
+    pointer-events-auto max-w-sm w-full sm:w-auto
+    rounded-lg border px-4 py-3 shadow
+    flex items-start gap-3
+    ${colorClasses}
+  `;
+
+  el.innerHTML = `
+    <span class="flex-1 text-sm">${escapeHtml(String(message ?? ""))}</span>
+    <button
+      type="button"
+      class="rounded-md border bg-white/60 px-2 text-xs hover:bg-white"
+      aria-label="Close notification"
+    >
+      ✕
+    </button>
+  `;
+
+  el.querySelector("button").addEventListener("click", () => el.remove());
+
+  root.appendChild(el);
+
+  while (root.children.length > MAX_TOASTS) {
+    root.firstElementChild.remove();
   }
-
-  renderToasts(root);
 
   if (timeout && timeout > 0) {
-    setTimeout(() => {
-      removeToast(id);
-    }, timeout);
+    setTimeout(() => el.remove(), timeout);
   }
-}
-
-function removeToast(id) {
-  const root = document.getElementById("toastRoot");
-  if (!root) return;
-  activeToasts = activeToasts.filter((t) => t.id !== id);
-  renderToasts(root);
-}
-
-function renderToasts(root) {
-  root.innerHTML = "";
-
-  activeToasts.forEach((toast) => {
-    const el = document.createElement("div");
-
-    const colorClasses =
-      toast.type === "error"
-        ? "bg-red-100 border-red-300 text-red-900"
-        : "bg-green-100 border-green-300 text-green-900";
-
-    el.className = `
-      pointer-events-auto max-w-sm w-full sm:w-auto
-      rounded-lg border px-4 py-3 shadow
-      flex items-start gap-3
-      ${colorClasses}
-    `;
-
-    el.innerHTML = `
-      <span class="flex-1 text-sm">${escapeHtml(toast.message)}</span>
-      <button
-        type="button"
-        class="rounded-md border bg-white/60 px-2 text-xs hover:bg-white"
-        aria-label="Close notification"
-      >
-        ✕
-      </button>
-    `;
-
-    const closeBtn = el.querySelector("button");
-    closeBtn.addEventListener("click", () => removeToast(toast.id));
-
-    root.appendChild(el);
-  });
 }
 
 // escapeHtml
