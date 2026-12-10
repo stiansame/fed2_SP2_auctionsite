@@ -218,6 +218,69 @@ export function formatTimeLeft(endsAt) {
   return `${minutes}m`;
 }
 
+// timeLeftUrgency
+/**
+ * Classifies how close an auction is to its end.
+ * @param {string} endsAt - ISO 8601 end datetime string.
+ * @returns {"ended" | "critical" | "soon" | "normal"} Under 1 hour is critical, under 24 hours is soon.
+ */
+export function timeLeftUrgency(endsAt) {
+  const end = new Date(endsAt).getTime();
+  if (!Number.isFinite(end)) return "normal";
+  const msLeft = end - Date.now();
+  if (msLeft <= 0) return "ended";
+  if (msLeft < 60 * 60 * 1000) return "critical";
+  if (msLeft < 24 * 60 * 60 * 1000) return "soon";
+  return "normal";
+}
+
+/** Tailwind classes for each urgency level: text colour, dot and progress bar. */
+export const URGENCY_STYLES = {
+  critical: { text: "text-red-700", dot: "bg-red-600", bar: "bg-red-600" },
+  soon: { text: "text-amber-800", dot: "bg-amber-500", bar: "bg-amber-500" },
+  normal: {
+    text: "text-brand-ink",
+    dot: "bg-brand-accent",
+    bar: "bg-brand-accent",
+  },
+  ended: { text: "text-brand-muted", dot: "bg-slate-400", bar: "bg-slate-400" },
+};
+
+// auctionProgress
+/**
+ * Returns how much of the auction time has passed, as a whole percentage.
+ * @param {string} created - ISO 8601 creation datetime string.
+ * @param {string} endsAt - ISO 8601 end datetime string.
+ * @returns {number} 2–100; at least 2 so a fresh auction still shows a sliver of bar.
+ */
+export function auctionProgress(created, endsAt) {
+  const start = new Date(created).getTime();
+  const end = new Date(endsAt).getTime();
+  if (!Number.isFinite(end)) return 2;
+  if (Date.now() >= end) return 100;
+  if (!Number.isFinite(start) || end <= start) return 2;
+  const pct = ((Date.now() - start) / (end - start)) * 100;
+  return Math.round(Math.min(100, Math.max(2, pct)));
+}
+
+// formatEndDate
+/**
+ * Formats an end date like "Thu 10 Dec, 12:04".
+ * @param {string} endsAt - ISO 8601 end datetime string.
+ * @returns {string} Short local date and time, or an empty string if invalid.
+ */
+export function formatEndDate(endsAt) {
+  const d = new Date(endsAt);
+  if (!Number.isFinite(d.getTime())) return "";
+  return d.toLocaleString("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 // escapeAttr
 /**
  * Escapes a string for safe use inside HTML attributes.
