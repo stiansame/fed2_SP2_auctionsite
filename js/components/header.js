@@ -55,7 +55,7 @@ export function renderHeader({
                hover:bg-slate-50
                hover:ring-2 hover:ring-slate-300 hover:ring-offset-2 hover:ring-offset-white
                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white
-               text-[10px]"
+               text-[10px] text-brand-accent"
         title="Create listing"
         aria-label="Create listing"
       >
@@ -77,7 +77,7 @@ export function renderHeader({
       <div class="relative inline-block text-left">
         <button
           type="button"
-          id="profileMenuButton"
+          id="profile-menu-button"
           class="inline-flex items-center justify-center"
           title="Open profile menu"
           aria-haspopup="true"
@@ -100,12 +100,12 @@ export function renderHeader({
         </button>
 
         <div
-          id="profileMenu"
+          id="profile-menu"
           class="origin-top-right absolute right-0 mt-2 w-40 rounded-md shadow-lg bg-white ring-1 ring-black/5 z-20
                  transform transition ease-out duration-150
                  opacity-0 scale-95 pointer-events-none"
           role="menu"
-          aria-labelledby="profileMenuButton"
+          aria-labelledby="profile-menu-button"
         >
           <a
             href="#/profile"
@@ -116,7 +116,7 @@ export function renderHeader({
           </a>
           <button
             type="button"
-            id="logoutBtn"
+            id="logout-btn"
             class="block w-full text-left px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 no-underline hover:no-underline"
             role="menuitem"
           >
@@ -152,9 +152,9 @@ export function renderHeader({
   `;
 
   if (isLoggedIn) {
-    const menuButton = header.querySelector("#profileMenuButton");
-    const menu = header.querySelector("#profileMenu");
-    const logoutBtn = header.querySelector("#logoutBtn");
+    const menuButton = header.querySelector("#profile-menu-button");
+    const menu = header.querySelector("#profile-menu");
+    const logoutBtn = header.querySelector("#logout-btn");
 
     let menuOpen = false;
 

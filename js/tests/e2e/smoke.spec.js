@@ -26,7 +26,7 @@ test.beforeEach(async ({ page }) => {
 
 test("home shows cards and a listing opens", async ({ page }) => {
   await page.goto("/#/");
-  const card = page.locator('#listingsGrid a[href="#/listing/smoke-1"]');
+  const card = page.locator('#listings-grid a[href="#/listing/smoke-1"]');
   await expect(card).toBeVisible();
 
   await card.click();

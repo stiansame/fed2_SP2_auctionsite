@@ -22,14 +22,14 @@ export async function homePage() {
 
   setPageTitle("Home & Listings");
 
-  const grid = document.getElementById("listingsGrid");
-  const form = document.getElementById("searchForm");
-  const searchInput = document.getElementById("searchInput");
-  const sortSelect = document.getElementById("sortSelect");
-  const statusSelect = document.getElementById("statusSelect");
-  const clearBtn = document.getElementById("clearSearchBtn");
-  const loadMoreBtn = document.getElementById("loadMoreBtn");
-  const backToTopBtn = document.getElementById("backToTopBtn");
+  const grid = document.getElementById("listings-grid");
+  const form = document.getElementById("search-form");
+  const searchInput = document.getElementById("search-input");
+  const sortSelect = document.getElementById("sort-select");
+  const statusSelect = document.getElementById("status-select");
+  const clearBtn = document.getElementById("clear-search-btn");
+  const loadMoreBtn = document.getElementById("load-more-btn");
+  const backToTopBtn = document.getElementById("back-to-top-btn");
 
   if (!grid || !form) return;
 

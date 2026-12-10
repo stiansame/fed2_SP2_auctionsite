@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev-css": "npx tailwindcss -i ./css/input.css -o ./css/style.css --watch",
-    "build-css": "npx tailwindcss -i ./css/input.css -o ./css/style.css --minify",
+    "build-css": "npx tailwindcss -i ./css/input.css -o ./css/style.css",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

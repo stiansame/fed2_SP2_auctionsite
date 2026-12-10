@@ -50,8 +50,8 @@ function matchRoute(path, routePath) {
  * @returns {{ mountEl: HTMLElement | null }} Mount element for route content.
  */
 function setView(path) {
-  const homeView = document.getElementById("homeView");
-  const appView = document.getElementById("appView");
+  const homeView = document.getElementById("home-view");
+  const appView = document.getElementById("app-view");
 
   // If you haven't added the wrappers yet, fail gracefully.
   if (!homeView || !appView)
@@ -82,9 +82,9 @@ function renderNotFound(mountEl) {
   if (!mountEl) return;
   mountEl.innerHTML = `
     <section class="card card-pad max-w-lg mx-auto text-center">
-      <h1>Page not found</h1>
-      <p class="mt-3">The page you are looking for does not exist or has been moved.</p>
-      <a href="#/" class="mt-6 inline-block font-medium hover:underline">← Listings</a>
+      <h1 class="text-3xl font-semibold tracking-tight">Page not found</h1>
+      <p class="mt-3 text-sm text-brand-muted leading-relaxed">The page you are looking for does not exist or has been moved.</p>
+      <a href="#/" class="mt-6 inline-block font-medium hover:underline text-brand-accent">← Listings</a>
     </section>
   `;
 }

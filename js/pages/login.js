@@ -10,7 +10,7 @@ export async function loginPage({ query, mountEl }) {
 
   setPageTitle("Login");
 
-  const mount = mountEl || document.getElementById("appView");
+  const mount = mountEl || document.getElementById("app-view");
   if (!mount) return;
 
   const returnTo = query?.returnTo ? decodeURIComponent(query.returnTo) : "/";
@@ -19,35 +19,35 @@ export async function loginPage({ query, mountEl }) {
 <section class="card card-pad max-w-lg mx-auto">
   <div class="flex items-start justify-between gap-4">
     <div>
-      <h1>Login</h1>
-      <p>Use your registered account to bid and create listings.</p>
+      <h1 class="text-3xl font-semibold tracking-tight">Login</h1>
+      <p class="text-sm text-brand-muted leading-relaxed">Use your registered account to bid and create listings.</p>
     </div>
 
     <a class="btn-secondary hover:no-underline hover:font-semibold" href="#/">← Back</a>
   </div>
 
-  <form id="loginForm" class="mt-4 flex flex-col gap-3">
+  <form id="login-form" class="mt-4 flex flex-col gap-3">
 
         <div>
-          <label for="email">Email</label>
-          <input id="email" type="email" placeholder="name@stud.noroff.no" required />
+          <label class="text-sm font-medium text-brand-ink" for="email">Email</label>
+          <input class="form-control" id="email" type="email" placeholder="name@stud.noroff.no" required />
         </div>
 
         <div>
-          <label for="password">Password</label>
-          <input id="password" type="password" placeholder="••••••••" required />
+          <label class="text-sm font-medium text-brand-ink" for="password">Password</label>
+          <input class="form-control" id="password" type="password" placeholder="••••••••" required />
         </div>
 
         <button class="btn-primary" type="submit">Login</button>
 
-        <p class="text-sm">
-          No account? <a href="#/register">Register</a>
+        <p class="text-sm text-brand-muted">
+          No account? <a class="text-brand-accent" href="#/register">Register</a>
         </p>
       </form>
     </section>
   `;
 
-  const form = mount.querySelector("#loginForm");
+  const form = mount.querySelector("#login-form");
   form.onsubmit = async (e) => {
     e.preventDefault();
     hideFeedback();

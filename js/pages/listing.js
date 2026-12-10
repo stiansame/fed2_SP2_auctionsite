@@ -26,7 +26,7 @@ import {
 export async function listingPage({ params, mountEl }) {
   hideFeedback();
 
-  const mount = mountEl || document.getElementById("appView");
+  const mount = mountEl || document.getElementById("app-view");
   if (!mount) return;
 
   const id = params?.id;
@@ -41,8 +41,8 @@ export async function listingPage({ params, mountEl }) {
     <section class="card card-pad">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <h1>Listing</h1>
-          <p>Loading…</p>
+          <h1 class="text-3xl font-semibold tracking-tight">Listing</h1>
+          <p class="text-sm text-brand-muted leading-relaxed">Loading…</p>
         </div>
         <a href="#/" class="btn-secondary hover:no-underline hover:font-semibold">← Back</a>
       </div>
@@ -61,10 +61,10 @@ export async function listingPage({ params, mountEl }) {
       mount.innerHTML = `
         <section class="card card-pad">
           <div class="flex items-start justify-between mb-4">
-            <h1>Not found</h1>
+            <h1 class="text-3xl font-semibold tracking-tight">Not found</h1>
             <a href="#/" class="btn-secondary hover:no-underline hover:font-semibold">← Back</a>
           </div>
-          <p>This listing does not exist.</p>
+          <p class="text-sm text-brand-muted leading-relaxed">This listing does not exist.</p>
         </section>
       `;
       return;
@@ -117,7 +117,7 @@ export async function listingPage({ params, mountEl }) {
       isSeller
         ? `
         <button
-          id="deleteListingBtn"
+          id="delete-listing-btn"
           type="button"
           class="btn-secondary inline-flex items-center gap-2 
                   bg-state-danger/30 text-black 
@@ -136,7 +136,7 @@ export async function listingPage({ params, mountEl }) {
           <span>Delete item</span>
         </button>
         <button
-          id="editListingBtn"
+          id="edit-listing-btn"
           type="button"
           class="btn-secondary inline-flex items-center gap-2 
                   bg-state-warning/30 text-black 
@@ -163,8 +163,8 @@ export async function listingPage({ params, mountEl }) {
 
 
         <div class="flex flex-col gap-2 mt-4">
-          <h1>${escapeHtml(title)}</h1>
-          <p>
+          <h1 class="text-3xl font-semibold tracking-tight">${escapeHtml(title)}</h1>
+          <p class="text-sm text-brand-muted leading-relaxed">
             ${
               sellerProfileHref
                 ? `
@@ -211,8 +211,8 @@ export async function listingPage({ params, mountEl }) {
             description
               ? `
               <div class="mt-3">
-                <h2>Description</h2>
-                <p>${escapeHtml(description)}</p>
+                <h2 class="text-2xl font-semibold tracking-tight">Description</h2>
+                <p class="text-sm text-brand-muted leading-relaxed">${escapeHtml(description)}</p>
               </div>
             `
               : ""
@@ -228,7 +228,7 @@ export async function listingPage({ params, mountEl }) {
                     <div class="w-full flex justify-center">
                       <div class="inline-block max-w-full rounded-2xl overflow-hidden card">
                         <img
-                          id="mainListingImage"
+                          id="main-listing-image"
                           src="${mediaItems[0].url}"
                           alt="${escapeAttr(mediaItems[0].alt || title)}"
                           class="block max-h-[28rem] max-w-full object-contain"
@@ -275,12 +275,12 @@ export async function listingPage({ params, mountEl }) {
             <div class="flex flex-col gap-4">
               <div class="grid gap-3 sm:grid-cols-2">
                 <div class="card card-pad">
-                  <h3 class="text-base">Ends</h3>
-                  <p>${escapeHtml(formatTimeLeft(endsAt))}</p>
+                  <h3 class="text-base font-semibold">Ends</h3>
+                  <p class="text-sm text-brand-muted leading-relaxed">${escapeHtml(formatTimeLeft(endsAt))}</p>
                 </div>
                 <div class="card card-pad">
-                  <h3 class="text-base">Highest bid</h3>
-                  <p>
+                  <h3 class="text-base font-semibold">Highest bid</h3>
+                  <p class="text-sm text-brand-muted leading-relaxed">
                     <span class="text-brand-ink font-semibold">
                       ${current} credits
                     </span>
@@ -289,29 +289,29 @@ export async function listingPage({ params, mountEl }) {
               </div>
 
               <div class="card card-pad">
-                <h2>Place a bid</h2>
+                <h2 class="text-2xl font-semibold tracking-tight">Place a bid</h2>
                 ${
                   !isLoggedIn
                     ? `
-                      <p>You must log in to place a bid.</p>
-                      <button id="goLoginBtn" class="btn-primary mt-2">
+                      <p class="text-sm text-brand-muted leading-relaxed">You must log in to place a bid.</p>
+                      <button id="go-login-btn" class="btn-primary mt-2">
                         Login to bid
                       </button>
                     `
                     : isSeller
-                      ? `<p>You can’t bid on your own listing.</p>`
+                      ? `<p class="text-sm text-brand-muted leading-relaxed">You can’t bid on your own listing.</p>`
                       : ended
-                        ? `<p>This auction has ended.</p>`
+                        ? `<p class="text-sm text-brand-muted leading-relaxed">This auction has ended.</p>`
                         : `
                       <form
-                        id="bidForm"
+                        id="bid-form"
                         class="mt-2 flex flex-col gap-1 sm:gap-2"
                       >
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
                           <div class="flex-1">
-                            <label for="bidAmount">Bid amount</label>
-                            <input
-                              id="bidAmount"
+                            <label class="text-sm font-medium text-brand-ink" for="bid-amount">Bid amount</label>
+                            <input class="form-control"
+                              id="bid-amount"
                               type="number"
                               min="${current + 1}"
                               step="1"
@@ -325,14 +325,14 @@ export async function listingPage({ params, mountEl }) {
                             Place bid
                           </button>
                         </div>
-                        <small>Must be higher than ${current} credits.</small>
+                        <small class="text-xs text-brand-muted">Must be higher than ${current} credits.</small>
                       </form>
                     `
                 }
               </div>
 
               <div class="card card-pad">
-                <h2>Bidders</h2>
+                <h2 class="text-2xl font-semibold tracking-tight">Bidders</h2>
                 ${renderBids(bids)}
               </div>
             </div>
@@ -345,14 +345,14 @@ export async function listingPage({ params, mountEl }) {
           ? `
         <!-- Edit listing modal -->
         <div
-          id="editListingModal"
+          id="edit-listing-modal"
           class="fixed inset-0 z-50 hidden bg-black/40 flex items-center justify-center"
           aria-modal="true"
           role="dialog"
         >
           <div class="card card-pad w-full max-w-2xl mx-4 relative">
             <button
-              id="editListingClose"
+              id="edit-listing-close"
               type="button"
               class="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand-border bg-white text-sm hover:bg-slate-50"
             >
@@ -360,16 +360,16 @@ export async function listingPage({ params, mountEl }) {
               <span class="sr-only">Close</span>
             </button>
 
-            <h2>Edit listing</h2>
+            <h2 class="text-2xl font-semibold tracking-tight">Edit listing</h2>
             <p class="text-sm text-brand-muted mb-4">
               Update the title, description, deadline, and media URLs for this listing.
             </p>
 
-            <form id="editListingForm" class="mt-2 flex flex-col gap-4">
+            <form id="edit-listing-form" class="mt-2 flex flex-col gap-4">
               <div>
-                <label for="editTitle">Title</label>
-                <input
-                  id="editTitle"
+                <label class="text-sm font-medium text-brand-ink" for="edit-title">Title</label>
+                <input class="form-control"
+                  id="edit-title"
                   type="text"
                   required
                   value="${escapeAttr(title)}"
@@ -377,42 +377,42 @@ export async function listingPage({ params, mountEl }) {
               </div>
 
               <div>
-                <label for="editDescription">Description</label>
-                <textarea
-                  id="editDescription"
+                <label class="text-sm font-medium text-brand-ink" for="edit-description">Description</label>
+                <textarea class="form-control"
+                  id="edit-description"
                   rows="4"
                 >${escapeHtml(description)}</textarea>
               </div>
 
                 <div class="flex flex-col gap-1">
-                  <label for="editEndsAt">Deadline</label>
+                  <label class="text-sm font-medium text-brand-ink" for="edit-ends-at">Deadline</label>
                   <div class="w-1/2 max-w-full rounded">
-                  <input
-                    id="editEndsAt"
+                  <input class="form-control"
+                    id="edit-ends-at"
                     type="datetime-local"
                     value="${escapeAttr(endsAtLocal)}"
                     disabled
                   />
                   </div>
-                  <small>This deadline can't be changed after the listing is created.</small>
+                  <small class="text-xs text-brand-muted">This deadline can't be changed after the listing is created.</small>
                 </div>
 
 
               <div class="card card-pad">
-                <h3 class="text-base">Media URLs</h3>
+                <h3 class="text-base font-semibold">Media URLs</h3>
                 <p class="text-sm text-brand-muted">Add, remove, or re-order image URLs.</p>
 
-                <div id="editMediaList" class="mt-3 flex flex-col gap-2"></div>
+                <div id="edit-media-list" class="mt-3 flex flex-col gap-2"></div>
 
                 <div class="mt-3 flex gap-2">
                   <input
-                    id="editMediaUrl"
+                    id="edit-media-url"
                     type="url"
                     placeholder="https://example.com/image.jpg"
-                    class="flex-1"
+                    class="flex-1 form-control"
                   />
                   <button
-                    id="editAddMediaBtn"
+                    id="edit-add-media-btn"
                     type="button"
                     class="btn-secondary"
                   >
@@ -424,7 +424,7 @@ export async function listingPage({ params, mountEl }) {
               <div class="flex justify-end gap-2">
                 <button
                   type="button"
-                  id="editListingCancel"
+                  id="edit-listing-cancel"
                   class="btn-secondary"
                 >
                   Cancel
@@ -442,7 +442,7 @@ export async function listingPage({ params, mountEl }) {
     `;
 
     // Go to login when not logged in
-    const goLoginBtn = mount.querySelector("#goLoginBtn");
+    const goLoginBtn = mount.querySelector("#go-login-btn");
     if (goLoginBtn) {
       goLoginBtn.addEventListener("click", () => {
         navigate(`/login?returnTo=${encodeURIComponent(`/listing/${id}`)}`);
@@ -450,13 +450,13 @@ export async function listingPage({ params, mountEl }) {
     }
 
     // Bid form handling
-    const bidForm = mount.querySelector("#bidForm");
+    const bidForm = mount.querySelector("#bid-form");
     if (bidForm) {
       bidForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         hideFeedback();
 
-        const amountInput = bidForm.querySelector("#bidAmount");
+        const amountInput = bidForm.querySelector("#bid-amount");
         const rawValue = amountInput?.value?.trim();
         const amount = Number(rawValue);
 
@@ -487,7 +487,7 @@ export async function listingPage({ params, mountEl }) {
 
     // Image carousel behavior
     if (mediaItems.length > 0) {
-      const mainImg = mount.querySelector("#mainListingImage");
+      const mainImg = mount.querySelector("#main-listing-image");
       const thumbButtons = mount.querySelectorAll("[data-media-index]");
 
       thumbButtons.forEach((btn) => {
@@ -512,14 +512,14 @@ export async function listingPage({ params, mountEl }) {
 
     // Edit / delete listing (seller only)
     if (isSeller) {
-      const editBtn = mount.querySelector("#editListingBtn");
-      const deleteBtn = mount.querySelector("#deleteListingBtn");
-      const modal = mount.querySelector("#editListingModal");
-      const modalForm = mount.querySelector("#editListingForm");
+      const editBtn = mount.querySelector("#edit-listing-btn");
+      const deleteBtn = mount.querySelector("#delete-listing-btn");
+      const modal = mount.querySelector("#edit-listing-modal");
+      const modalForm = mount.querySelector("#edit-listing-form");
 
-      const editMediaListEl = modal?.querySelector("#editMediaList");
-      const editMediaUrlEl = modal?.querySelector("#editMediaUrl");
-      const editAddMediaBtn = modal?.querySelector("#editAddMediaBtn");
+      const editMediaListEl = modal?.querySelector("#edit-media-list");
+      const editMediaUrlEl = modal?.querySelector("#edit-media-url");
+      const editAddMediaBtn = modal?.querySelector("#edit-add-media-btn");
 
       // Use setupMediaList to manage media URLs in the edit modal
       const mediaManager = setupMediaList({
@@ -531,8 +531,8 @@ export async function listingPage({ params, mountEl }) {
         modal,
         openButton: editBtn,
         closeButtons: [
-          mount.querySelector("#editListingClose"),
-          mount.querySelector("#editListingCancel"),
+          mount.querySelector("#edit-listing-close"),
+          mount.querySelector("#edit-listing-cancel"),
         ],
       });
 
@@ -575,11 +575,11 @@ export async function listingPage({ params, mountEl }) {
           hideFeedback();
 
           const newTitle =
-            modalForm.querySelector("#editTitle")?.value.trim() || "";
+            modalForm.querySelector("#edit-title")?.value.trim() || "";
           const newDescription =
-            modalForm.querySelector("#editDescription")?.value.trim() || "";
+            modalForm.querySelector("#edit-description")?.value.trim() || "";
           const endsAtInput =
-            modalForm.querySelector("#editEndsAt")?.value || "";
+            modalForm.querySelector("#edit-ends-at")?.value || "";
 
           const endsAtDate = new Date(endsAtInput);
           if (
@@ -620,8 +620,8 @@ export async function listingPage({ params, mountEl }) {
     showFeedback(err?.message || "Failed to load listing.");
     mount.innerHTML = `
       <section class="card card-pad">
-        <h1>Could not load listing</h1>
-        <p>${escapeHtml(err?.message || "Unknown error")}</p>
+        <h1 class="text-3xl font-semibold tracking-tight">Could not load listing</h1>
+        <p class="text-sm text-brand-muted leading-relaxed">${escapeHtml(err?.message || "Unknown error")}</p>
         <a href="#/" class="btn-secondary mt-3 inline-flex hover:no-underline hover:font-semibold">
           Back to home
         </a>
@@ -684,7 +684,7 @@ function renderBids(bids = []) {
                       ? `
                       <a
                         href="#/profile/${encodeURIComponent(b.bidder.name)}"
-                        class="group flex items-center gap-2 hover:no-underline"
+                        class="group flex items-center gap-2 hover:no-underline text-brand-accent"
                       >
                         ${
                           b?.bidder?.avatar?.url

@@ -55,7 +55,7 @@ export function listingCardHTML(listing) {
                 hover:border-brand-accent
                 transition-colors duration-150
                 hover:shadow-lg
-                no-underline hover:no-underline"
+                no-underline hover:no-underline text-brand-accent"
         >
       <div class="aspect-[16/10] overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center">
         ${
@@ -174,7 +174,7 @@ export function bidCardHTML(bid) {
             </h3>
             ${badgeHtml}
           </div>
-          <p class="text-sm">
+          <p class="text-sm text-brand-muted">
             Bid: <span class="font-semibold">${amount} Credits</span>
           </p>
           ${
@@ -200,7 +200,7 @@ export function bidCardHTML(bid) {
          border border-brand-border
          hover:border-brand-accent
          transition-colors
-         no-underline hover:no-underline"
+         no-underline hover:no-underline text-brand-accent"
 >
 
       <div class="h-16 w-16 rounded-md overflow-hidden bg-slate-200 flex-shrink-0">
@@ -217,7 +217,7 @@ export function bidCardHTML(bid) {
           </h3>
           ${badgeHtml}
         </div>
-        <p class="text-sm">
+        <p class="text-sm text-brand-muted">
           Bid: <span class="font-semibold">${amount} Credits</span>
         </p>
         ${
