@@ -85,6 +85,11 @@
     @apply btn bg-state-danger text-white hover:bg-red-700;
   }
 
+  /* Filter pills (mobile home filters); aria-pressed marks the active one */
+  .filter-pill {
+    @apply shrink-0 whitespace-nowrap rounded-full border border-brand-border bg-white px-3.5 py-1.5 text-sm font-medium text-brand-ink aria-pressed:border-brand-primary aria-pressed:bg-brand-primary aria-pressed:text-white;
+  }
+
   /* Badges */
   .badge {
     @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;

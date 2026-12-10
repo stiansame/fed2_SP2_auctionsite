@@ -1,6 +1,6 @@
 // ui.test.js
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { formatTimeLeft } from "../../ui.js";
+import { formatTimeLeft, timeLeftUrgency, auctionProgress } from "../../ui.js";
 
 describe("formatTimeLeft", () => {
   beforeEach(() => {
@@ -29,5 +29,62 @@ describe("formatTimeLeft", () => {
   it("returns an empty string for empty or invalid input", () => {
     expect(formatTimeLeft("")).toBe("");
     expect(formatTimeLeft("not a date")).toBe("");
+  });
+});
+
+describe("timeLeftUrgency", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-01-01T12:00:00Z"));
+  });
+
+  afterEach(() => vi.useRealTimers());
+
+  it("is critical under one hour", () => {
+    expect(timeLeftUrgency("2026-01-01T12:59:00Z")).toBe("critical");
+  });
+
+  it("is soon under 24 hours", () => {
+    expect(timeLeftUrgency("2026-01-01T13:00:00Z")).toBe("soon");
+    expect(timeLeftUrgency("2026-01-02T11:59:00Z")).toBe("soon");
+  });
+
+  it("is normal from 24 hours", () => {
+    expect(timeLeftUrgency("2026-01-02T12:00:00Z")).toBe("normal");
+  });
+
+  it("is ended when the time has passed", () => {
+    expect(timeLeftUrgency("2026-01-01T12:00:00Z")).toBe("ended");
+  });
+});
+
+describe("auctionProgress", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-01-01T12:00:00Z"));
+  });
+
+  afterEach(() => vi.useRealTimers());
+
+  it("returns the elapsed share as a percentage", () => {
+    expect(
+      auctionProgress("2026-01-01T00:00:00Z", "2026-01-02T00:00:00Z"),
+    ).toBe(50);
+  });
+
+  it("never goes below 2 for a fresh auction", () => {
+    expect(
+      auctionProgress("2026-01-01T12:00:00Z", "2026-02-01T00:00:00Z"),
+    ).toBe(2);
+  });
+
+  it("is 100 when the auction has ended", () => {
+    expect(
+      auctionProgress("2025-12-01T00:00:00Z", "2026-01-01T00:00:00Z"),
+    ).toBe(100);
+  });
+
+  it("falls back to 2 when created is missing", () => {
+    expect(auctionProgress(undefined, "2026-01-02T00:00:00Z")).toBe(2);
   });
 });

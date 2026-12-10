@@ -30,6 +30,7 @@ export async function homePage() {
   const clearBtn = document.getElementById("clear-search-btn");
   const loadMoreBtn = document.getElementById("load-more-btn");
   const backToTopBtn = document.getElementById("back-to-top-btn");
+  const filterPills = document.getElementById("filter-pills");
 
   if (!grid || !form) return;
 
@@ -113,6 +114,34 @@ export async function homePage() {
     searchInput.addEventListener("search", maybeReloadOnClear);
   }
 
+  // --- Mobile filter pills: drive the same selects, so loading logic stays in one place ---
+  if (filterPills && statusSelect && sortSelect) {
+    filterPills.onclick = (e) => {
+      const pill = e.target.closest(".filter-pill");
+      if (!pill) return;
+      statusSelect.value = pill.dataset.status;
+      if (pill.dataset.sort) sortSelect.value = pill.dataset.sort;
+      statusSelect.dispatchEvent(new Event("change"));
+    };
+  }
+
+  // syncFilterPills
+  /**
+   * Marks the pill that matches the current sort and status selects as pressed.
+   * @returns {void}
+   */
+  function syncFilterPills() {
+    if (!filterPills) return;
+    const status = statusSelect?.value;
+    const sort = sortSelect?.value;
+    filterPills.querySelectorAll(".filter-pill").forEach((pill) => {
+      const active =
+        pill.dataset.status === status &&
+        (status === "ended" || pill.dataset.sort === sort);
+      pill.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   // --- Load more button ---
   if (loadMoreBtn) {
     loadMoreBtn.onclick = async () => {
@@ -138,6 +167,8 @@ export async function homePage() {
     const q = (searchInput?.value || "").trim();
     const sort = sortSelect?.value || "created_desc";
     const status = statusSelect?.value || "active";
+
+    syncFilterPills();
 
     if (reset) {
       grid.innerHTML = "";
