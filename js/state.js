@@ -6,31 +6,36 @@ const KEY = "auction_auth_v2";
 // getAuth
 /**
  * Reads and normalizes the stored auth state from localStorage.
- * @returns {{ isLoggedIn: boolean, token: string | null, user: Object | null, credit: number | null }}
+ * Credit lives on the user object (user.credit).
+ * @returns {{ isLoggedIn: boolean, token: string | null, user: Object | null }}
  * Current authentication state.
  */
 export function getAuth() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) {
-      return { isLoggedIn: false, token: null, user: null, credit: null };
+      return { isLoggedIn: false, token: null, user: null };
     }
 
     const parsed = JSON.parse(raw);
     const token = parsed?.token || null;
-    const user = parsed?.user || null;
-    const credit = parsed?.credit ?? null;
+    let user = parsed?.user || null;
+
+    // Migrate the old format (credit on the top level) once, so logged-in users keep their credit.
+    if (parsed && "credit" in parsed) {
+      user = { ...user, credit: parsed.credit ?? user?.credit ?? null };
+      if (token) localStorage.setItem(KEY, JSON.stringify({ token, user }));
+    }
 
     return {
       isLoggedIn: Boolean(token),
       token,
       user,
-      credit,
     };
   } catch (e) {
     console.warn("Auth storage corrupted. Clearing.", e);
     localStorage.removeItem(KEY);
-    return { isLoggedIn: false, token: null, user: null, credit: null };
+    return { isLoggedIn: false, token: null, user: null };
   }
 }
 
@@ -46,33 +51,27 @@ export function setAuth({ token, user }) {
     KEY,
     JSON.stringify({
       token,
-      user: user ?? null,
-      credit: null,
+      user: { ...user, credit: null },
     }),
   );
 }
 
 // setUser
 /**
- * Updates the stored user object while preserving token and credit.
+ * Merges data into the stored user while preserving token and credit.
  * @param {Object} userUpdate - Partial user data to merge into the stored user.
  * @returns {void}
+ * @throws {Error} If no user is logged in.
  */
 export function setUser(userUpdate) {
   const auth = getAuth();
-  if (!auth.token) return;
-
-  const nextUser = {
-    ...(auth.user || {}),
-    ...(userUpdate || {}),
-  };
+  if (!auth.token) throw new Error("setUser called without a logged-in user");
 
   localStorage.setItem(
     KEY,
     JSON.stringify({
       token: auth.token,
-      user: nextUser,
-      credit: auth.credit,
+      user: { ...auth.user, ...userUpdate },
     }),
   );
 }
@@ -82,18 +81,12 @@ export function setUser(userUpdate) {
  * Updates the stored credit amount for the current user.
  * @param {number | null} credit - New credit value.
  * @returns {void}
+ * @throws {Error} If no user is logged in.
  */
 export function setCredit(credit) {
-  const auth = getAuth();
-  if (!auth.token) return;
-  localStorage.setItem(
-    KEY,
-    JSON.stringify({
-      token: auth.token,
-      user: auth.user,
-      credit,
-    }),
-  );
+  if (!getAuth().token)
+    throw new Error("setCredit called without a logged-in user");
+  setUser({ credit });
 }
 
 // logout
@@ -136,9 +129,9 @@ export async function maybeRefreshCredit() {
       return credit;
     }
 
-    return auth.credit ?? null;
+    return auth.user.credit ?? null;
   } catch (err) {
     console.warn("maybeRefreshCredit failed:", err);
-    return auth.credit ?? null;
+    return auth.user.credit ?? null;
   }
 }

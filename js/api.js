@@ -109,15 +109,18 @@ export async function apiRequest(method, path, body = null, options = {}) {
     }
   }
 
+  const hasBody = body !== null && body !== undefined;
+
   const res = await fetch(url.toString(), {
     method,
     headers: {
-      "Content-Type": "application/json",
+      // Only requests with a JSON body need a Content-Type.
+      ...(hasBody && { "Content-Type": "application/json" }),
       ...apiKeyHeaders(), // ✅ required by Noroff v2
       ...authHeaders(), // ✅ bearer token when logged in
       ...headers,
     },
-    body: body ? JSON.stringify(body) : null,
+    body: hasBody ? JSON.stringify(body) : null,
   });
 
   const payload = await parseJsonSafe(res);

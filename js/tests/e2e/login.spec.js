@@ -46,7 +46,7 @@ test.describe("login", () => {
 
     expect(auth?.token).toBe("fake-token");
     expect(auth?.user?.name).toBe("testuser");
-    expect(auth?.credit).toBe(1000);
+    expect(auth?.user?.credit).toBe(1000);
   });
 
   test("wrong password shows error", async ({ page }) => {

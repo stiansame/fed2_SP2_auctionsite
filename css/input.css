@@ -10,12 +10,13 @@
     font-family: theme(fontFamily.sans);
     background-color: theme(colors.brand.bg);
     color: theme(colors.brand.ink);
-    font-size: 13px;
+    /* Relative size respects the browser's font setting: 81.25% = 13px, 100% = 16px by default. */
+    font-size: 81.25%;
   }
 
-  @media (min-width:640px) {
+  @media (min-width: 640px) {
     html {
-      font-size: 16px;
+      font-size: 100%;
     }
   }
 
@@ -95,7 +96,7 @@
   }
 
   .btn-secondary {
-    @apply btn border border-brand-border bg-white text-brand-ink hover:bg-slate-50;
+    @apply btn whitespace-nowrap border border-brand-border bg-white text-brand-ink hover:bg-slate-50;
   }
 
   .btn-accent {
