@@ -1,6 +1,6 @@
 import { getAuth, logout } from "../state.js";
 import { navigate } from "../router.js";
-import { escapeAttr } from "../ui.js";
+import { escapeAttr } from "../utils/format.js";
 
 // renderHeader
 /**

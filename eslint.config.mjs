@@ -1,5 +1,6 @@
 import globals from "globals";
 import pluginJs from "@eslint/js";
+import jsdoc from "eslint-plugin-jsdoc";
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [
@@ -24,6 +25,25 @@ export default [
         module: true, // Used in Node.js files like Tailwind config
         process: true, // Used for environment variables later
       },
+    },
+  },
+
+  // 4) JSDoc on every exported function in the app code (not tests or config)
+  {
+    files: ["js/**/*.js"],
+    ignores: ["js/tests/**"],
+    plugins: { jsdoc },
+    rules: {
+      "jsdoc/require-jsdoc": [
+        "error",
+        { publicOnly: true, require: { FunctionDeclaration: true } },
+      ],
+      "jsdoc/require-description": "error",
+      "jsdoc/require-param": "error",
+      "jsdoc/require-param-type": "error",
+      "jsdoc/check-param-names": "error",
+      "jsdoc/require-returns": "error",
+      "jsdoc/require-returns-type": "error",
     },
   },
 ];

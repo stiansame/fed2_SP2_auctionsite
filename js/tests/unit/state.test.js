@@ -1,7 +1,7 @@
 // state.test.js
 import { describe, it, expect, beforeEach } from "vitest";
 import { getAuth, setAuth, setCredit, setUser } from "../../state.js";
-import { showToast } from "../../ui.js";
+import { showToast } from "../../components/toast.js";
 
 const KEY = "auction_auth_v2";
 

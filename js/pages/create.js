@@ -1,18 +1,14 @@
 import { apiPost } from "../api.js";
 import { navigate } from "../router.js";
-import {
-  showFeedback,
-  hideFeedback,
-  showToast,
-  setPageTitle,
-  setupMediaList,
-} from "../ui.js";
+import { hideFeedback, showError } from "../components/feedback.js";
+import { showToast } from "../components/toast.js";
+import { setPageTitle } from "../layout.js";
+import { setupMediaList } from "../components/media-list.js";
 
 // createListingPage
 /**
  * Renders the create listing page and handles listing creation.
- * @async
- * @param {{ mountEl?: HTMLElement }} param0 - Router view options with optional mount element.
+ * @param {{ mountEl?: HTMLElement }} options - Router view options with optional mount element.
  * @returns {Promise<void>}
  */
 export async function createListingPage({ mountEl }) {
@@ -20,7 +16,7 @@ export async function createListingPage({ mountEl }) {
 
   setPageTitle("Create Listing");
 
-  const mount = mountEl || document.getElementById("app-view");
+  const mount = mountEl;
   if (!mount) return;
 
   mount.innerHTML = `
@@ -110,8 +106,7 @@ export async function createListingPage({ mountEl }) {
     const endsAt = new Date(endsAtInput);
     if (!Number.isFinite(endsAt.getTime()) || endsAt.getTime() <= Date.now()) {
       const msg = "Deadline must be a valid future date/time.";
-      showFeedback(msg);
-      showToast(msg, "error");
+      showError(msg);
       return;
     }
 
@@ -133,8 +128,7 @@ export async function createListingPage({ mountEl }) {
     } catch (err) {
       console.error(err);
       const msg = err?.message || "Failed to create listing.";
-      showFeedback(msg);
-      showToast(msg, "error"); // ✅ toast on error
+      showError(msg);
     }
   };
 }

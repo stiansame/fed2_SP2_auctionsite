@@ -55,7 +55,6 @@ function buildUrl(path) {
 // parseJsonSafe
 /**
  * Safely parses a response body as JSON, returning plain text or null on failure.
- * @async
  * @param {Response} res - Fetch response object.
  * @returns {Promise<unknown>} Parsed JSON, plain text, or null.
  */
@@ -90,7 +89,6 @@ function normalizeErrorMessage(status, payload) {
 // apiRequest
 /**
  * Performs an HTTP request against the Noroff API with auth and API key headers.
- * @async
  * @param {string} method - HTTP verb (GET, POST, PUT, DELETE).
  * @param {string} path - Relative API path.
  * @param {unknown} [body=null] - Optional JSON payload.

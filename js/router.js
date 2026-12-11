@@ -1,4 +1,5 @@
 import { getAuth } from "./state.js";
+import { showView, renderNotFound } from "./layout.js";
 
 // navigate
 /**
@@ -43,52 +44,6 @@ function matchRoute(path, routePath) {
   return params;
 }
 
-// setView
-/**
- * Toggles between the home view and app view wrappers.
- * @param {string} path - Current route path.
- * @returns {{ mountEl: HTMLElement | null }} Mount element for route content.
- */
-function setView(path) {
-  const homeView = document.getElementById("home-view");
-  const appView = document.getElementById("app-view");
-
-  // If you haven't added the wrappers yet, fail gracefully.
-  if (!homeView || !appView)
-    return { mountEl: document.getElementById("main") };
-
-  const isHome = path === "/" || path === "";
-
-  if (isHome) {
-    homeView.classList.remove("hidden");
-    appView.classList.add("hidden");
-    appView.innerHTML = ""; // clean old page
-    return { mountEl: null }; // home does not render into appView
-  }
-
-  homeView.classList.add("hidden");
-  appView.classList.remove("hidden");
-  return { mountEl: appView };
-}
-
-// renderNotFound
-/**
- * Renders a 404 view for paths that match no route.
- * @param {HTMLElement | null} mountEl - Mount element for route content.
- * @returns {void}
- */
-function renderNotFound(mountEl) {
-  document.title = "Noroff TradeHub | Page not found";
-  if (!mountEl) return;
-  mountEl.innerHTML = `
-    <section class="card card-pad max-w-lg mx-auto text-center">
-      <h1 class="text-3xl font-semibold tracking-tight">Page not found</h1>
-      <p class="mt-3 text-sm text-brand-muted leading-relaxed">The page you are looking for does not exist or has been moved.</p>
-      <a href="#/" class="mt-6 inline-block font-medium hover:underline text-brand-accent">← Listings</a>
-    </section>
-  `;
-}
-
 // createRouter
 /**
  * Sets up the hash-based router and route handling.
@@ -102,11 +57,7 @@ export function createRouter(routes) {
     const path = rawPath || "/";
     const query = parseQuery(rawQuery);
 
-    //default ducument title
-    document.title = "Noroff TradeHub | Home & Listings";
-
-    // Toggle home vs app view
-    const { mountEl } = setView(path);
+    const mountEl = showView(path);
 
     for (const r of routes) {
       const params = matchRoute(path, r.path);

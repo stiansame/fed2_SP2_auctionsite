@@ -1,9 +1,9 @@
 // /js/routes.js
 import { homePage } from "./pages/home.js";
-import { listingPage } from "./pages/listing.js";
+import { listingPage } from "./pages/listing/index.js";
 import { loginPage } from "./pages/login.js";
 import { registerPage } from "./pages/register.js";
-import { profilePage } from "./pages/profile.js";
+import { profilePage } from "./pages/profile/index.js";
 import { createListingPage } from "./pages/create.js";
 
 export const routes = [

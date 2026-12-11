@@ -1,6 +1,7 @@
 // ui.test.js
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { formatTimeLeft, timeLeftUrgency, auctionProgress } from "../../ui.js";
+import { formatTimeLeft } from "../../utils/format.js";
+import { timeLeftUrgency, auctionProgress } from "../../utils/auction.js";
 
 describe("formatTimeLeft", () => {
   beforeEach(() => {
