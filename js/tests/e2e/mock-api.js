@@ -41,6 +41,20 @@ export const endedListing = {
   endsAt: "2020-01-01T10:00:00Z",
 };
 
+// Inline SVG images so the gallery tests need no network.
+const svg = (color) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="${color}"/></svg>`)}`;
+
+export const galleryListing = {
+  ...activeListing,
+  id: "l3",
+  title: "Camera kit",
+  media: ["#2563eb", "#16a34a", "#dc2626"].map((c, i) => ({
+    url: svg(c),
+    alt: `Camera ${i + 1}`,
+  })),
+};
+
 /**
  * Routes every Noroff API call to mocked data and records each request.
  * @param {import("@playwright/test").Page} page - Page to mock.
@@ -72,7 +86,11 @@ export async function mockApi(page) {
           ? { ...activeListing, id: "new" }
           : [activeListing, endedListing];
     else if (/\/listings\/[^/]+$/.test(path))
-      data = path.endsWith("/l2") ? endedListing : activeListing;
+      data = path.endsWith("/l2")
+        ? endedListing
+        : path.endsWith("/l3")
+          ? galleryListing
+          : activeListing;
     else if (/\/profiles\/[^/]+$/.test(path))
       data = { ...person(path.split("/").pop()), bio: "Hello", credits: 1000 };
     else if (/\/profiles\/[^/]+\/bids$/.test(path))

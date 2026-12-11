@@ -1,7 +1,8 @@
 // Listing page: small render helpers, one per part of the page. They only return HTML strings.
-import { escapeHtml, escapeAttr, timeAgo } from "../../utils/format.js";
+import { escapeHtml, timeAgo } from "../../utils/format.js";
 import { sortBidsDesc } from "../../utils/auction.js";
 import { avatarHTML } from "../../components/avatar.js";
+import { galleryHTML } from "../../components/gallery.js";
 
 const BACK_LINK = `<a href="#/" class="btn-secondary hover:no-underline hover:font-semibold">← Listings</a>`;
 
@@ -83,52 +84,6 @@ function sellerActionsHTML() {
         <span>Edit item</span>
       </button>
     </div>
-  `;
-}
-
-// galleryHTML
-/**
- * Renders the main image and, with more than one image, the thumbnail row.
- * @param {Array<{ url: string, alt: string }>} mediaItems - Listing images.
- * @param {string} title - Listing title, used as alt text fallback.
- * @returns {string} HTML string.
- */
-function galleryHTML(mediaItems, title) {
-  if (!mediaItems.length) {
-    return `
-      <div class="-mx-4 flex aspect-square items-center justify-center bg-slate-100 text-sm text-brand-muted sm:mx-0 sm:rounded-xl">
-        No images provided.
-      </div>
-    `;
-  }
-
-  const thumbs = mediaItems
-    .map(
-      (m, idx) => `
-        <button
-          type="button"
-          class="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg border-2 ${
-            idx === 0
-              ? "border-brand-accent opacity-100"
-              : "border-brand-border opacity-80 hover:opacity-100"
-          }"
-          data-media-index="${idx}"
-          aria-label="Show image ${idx + 1}"
-        >
-          <img src="${escapeAttr(m.url)}" alt="" class="h-full w-full object-cover" loading="lazy" />
-        </button>
-      `,
-    )
-    .join("");
-
-  return `
-    <img
-      id="main-listing-image"
-      src="${escapeAttr(mediaItems[0].url)}"
-      alt="${escapeAttr(mediaItems[0].alt || title)}"
-      class="-mx-4 block aspect-square w-[calc(100%+2rem)] max-w-none bg-slate-100 object-cover sm:mx-0 sm:w-full sm:rounded-xl"
-    />
-    ${mediaItems.length > 1 ? `<div class="mt-3 flex gap-2 overflow-x-auto">${thumbs}</div>` : ""}
   `;
 }
 

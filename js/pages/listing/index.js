@@ -9,6 +9,7 @@ import {
 } from "../../components/feedback.js";
 import { showToast } from "../../components/toast.js";
 import { setPageTitle } from "../../layout.js";
+import { setupGallery } from "../../components/gallery.js";
 import { toListingView } from "./model.js";
 import { listingHTML, listingMessageHTML, listingErrorHTML } from "./render.js";
 import { editListingModalHTML, setupSellerActions } from "./edit.js";
@@ -57,7 +58,7 @@ export async function listingPage({ params, mountEl }) {
       listingHTML(view) + (view.isSeller ? editListingModalHTML(view) : "");
 
     setupBidding(mount, id, view.current, rerender);
-    setupGallery(mount, view.mediaItems, view.title);
+    setupGallery(mount);
     if (view.isSeller) setupSellerActions(mount, id, view.mediaItems, rerender);
   } catch (err) {
     console.error(err);
@@ -108,36 +109,5 @@ function setupBidding(mount, id, current, rerender) {
       console.error(error);
       showError(error?.message || "Failed to place bid.");
     }
-  });
-}
-
-// setupGallery
-/**
- * Swaps the main image when a thumbnail is clicked and marks the active thumbnail.
- * @param {HTMLElement} mount - Element the listing page is rendered in.
- * @param {Array<{ url: string, alt: string }>} mediaItems - Listing images.
- * @param {string} title - Listing title, used as alt text fallback.
- * @returns {void}
- */
-function setupGallery(mount, mediaItems, title) {
-  const mainImg = mount.querySelector("#main-listing-image");
-  const thumbButtons = mount.querySelectorAll("[data-media-index]");
-
-  thumbButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const item = mediaItems[Number(btn.dataset.mediaIndex || "0")];
-      if (mainImg && item) {
-        mainImg.src = item.url;
-        mainImg.alt = item.alt || title;
-      }
-
-      thumbButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("border-brand-accent", active);
-        b.classList.toggle("opacity-100", active);
-        b.classList.toggle("border-brand-border", !active);
-        b.classList.toggle("opacity-80", !active);
-      });
-    });
   });
 }
