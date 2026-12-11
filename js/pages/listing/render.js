@@ -180,14 +180,14 @@ function bidBoxHTML(view) {
   return `
     <section class="mt-1 rounded-xl border border-brand-border bg-white p-4 shadow-soft" aria-label="Bidding">
       <div class="flex items-start justify-between gap-4">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wide text-brand-muted">
+        <dl>
+          <dt class="text-xs font-semibold uppercase tracking-wide text-brand-muted">
             ${ended ? "Final bid" : "Current bid"}
-          </p>
-          <p class="font-heading text-3xl font-semibold leading-tight text-brand-ink">
+          </dt>
+          <dd class="font-heading text-3xl font-semibold leading-tight text-brand-ink">
             ${current > 0 ? `${current} credits` : "No bids yet"}
-          </p>
-        </div>
+          </dd>
+        </dl>
         <div class="text-right text-sm text-brand-muted">
           <p>${bidCount} ${bidCount === 1 ? "bid" : "bids"}</p>
           ${ended ? "" : `<p>Min. ${minBid}</p>`}
