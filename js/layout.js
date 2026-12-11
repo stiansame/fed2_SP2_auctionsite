@@ -4,7 +4,7 @@
 // getLayoutElements
 /**
  * Looks up the shared layout elements from index.html. The one place that queries them.
- * @returns {{ homeView: HTMLElement | null, appView: HTMLElement | null, main: HTMLElement | null, feedback: HTMLElement | null, feedbackText: HTMLElement | null, toastRoot: HTMLElement | null }}
+ * @returns {{ homeView: HTMLElement | null, appView: HTMLElement | null, main: HTMLElement | null, feedback: HTMLElement | null, feedbackText: HTMLElement | null, toastRoot: HTMLElement | null, siteHeader: HTMLElement | null }}
  * Layout elements (null when missing).
  */
 export function getLayoutElements() {
@@ -16,6 +16,7 @@ export function getLayoutElements() {
     feedback: byId("feedback"),
     feedbackText: byId("feedback-text"),
     toastRoot: byId("toast-root"),
+    siteHeader: byId("site-header"),
   };
 }
 
