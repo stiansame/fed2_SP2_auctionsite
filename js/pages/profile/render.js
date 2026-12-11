@@ -1,6 +1,7 @@
 // Profile page: small render helpers. They only return HTML strings.
 import { escapeAttr, escapeHtml } from "../../utils/format.js";
 import { listingCardHTML, bidCardHTML } from "../../components/listingCard.js";
+import { creditsBadgeHTML } from "../../components/credits-badge.js";
 
 const backLink = (extra = "") =>
   `<a href="#/" class="btn-secondary ${extra} hover:no-underline hover:font-semibold">← Back</a>`;
@@ -60,28 +61,6 @@ function editButtonHTML() {
   `;
 }
 
-// creditsHTML
-/**
- * Renders the credits badge shown on your own profile.
- * @param {number} credits - Credit balance.
- * @returns {string} HTML string.
- */
-function creditsHTML(credits) {
-  return `
-    <p class="mt-1 text-sm font-medium text-brand-muted">
-      <span class="inline-flex items-center gap-2 h-9 px-3 rounded-full badge-accent text-sm leading-none">
-        <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4">
-          <path
-            d="M3 6a2 2 0 0 1 2-2h9a1 1 0 1 1 0 2H5a1 1 0 0 0 0 2h11a1 1 0 0 1 1 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6zm11 4a1 1 0 1 0 0 2h3v-2h-3z"
-            fill="currentColor"
-          />
-        </svg>
-        ${credits}
-      </span>
-    </p>
-  `;
-}
-
 // profileHeaderHTML
 /**
  * Renders the banner, avatar, name, email, credits and bio.
@@ -117,7 +96,7 @@ function profileHeaderHTML({ profile, name, email, credits, isSelf }) {
       <div>
         <h2 class="text-lg font-semibold tracking-tight">${escapeHtml(name)}</h2>
         <p class="text-sm text-brand-muted">${escapeHtml(email)}</p>
-        ${isSelf ? creditsHTML(credits) : ""}
+        ${isSelf ? `<p class="mt-1 text-sm font-medium text-brand-muted">${creditsBadgeHTML(credits)}</p>` : ""}
       </div>
     </div>
 

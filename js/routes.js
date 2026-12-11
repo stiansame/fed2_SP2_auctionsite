@@ -1,5 +1,5 @@
 // /js/routes.js
-import { homePage } from "./pages/home.js";
+import { homePage } from "./pages/home/index.js";
 import { listingPage } from "./pages/listing/index.js";
 import { loginPage } from "./pages/login.js";
 import { registerPage } from "./pages/register.js";
