@@ -1,15 +1,19 @@
 // ./js/components/listingCard.js
 import {
   formatTimeLeft,
-  isEnded,
-  highestBidAmount,
   escapeHtml,
   timeAgo,
   escapeAttr,
+} from "../utils/format.js";
+import {
+  isListingEnded,
+  topBid,
+  highestBidAmount,
   timeLeftUrgency,
   auctionProgress,
   URGENCY_STYLES,
-} from "../ui.js";
+} from "../utils/auction.js";
+import { avatarHTML } from "./avatar.js";
 import { getAuth } from "../state.js";
 
 // safeImg
@@ -34,10 +38,7 @@ export function listingCardHTML(listing) {
   const title = listing?.title ?? "Untitled";
 
   const endsAt = listing?.endsAt || listing?.ends_at || listing?.deadline;
-
-  // ✅ Prefer Noroff's "_active" flag if present, fall back to date-based check
-  const hasActiveFlag = typeof listing?._active === "boolean";
-  const ended = hasActiveFlag ? !listing._active : isEnded(endsAt);
+  const ended = isListingEnded(listing);
 
   // Noroff listings often have `media: [{url: "..."}]` or `media: ["..."]`
   const media = listing?.media;
@@ -63,15 +64,10 @@ export function listingCardHTML(listing) {
   const timeText = ended ? "Ended" : `${formatTimeLeft(endsAt)} left`;
 
   const { user } = getAuth();
-  const topBid = bids.reduce(
-    (top, b) => (Number(b?.amount || 0) > Number(top?.amount || 0) ? b : top),
-    null,
-  );
   const isLeading =
-    !ended && !!user?.name && topBid?.bidder?.name === user.name;
+    !ended && !!user?.name && topBid(bids)?.bidder?.name === user.name;
 
   const sellerName = listing?.seller?.name || "";
-  const sellerAvatar = safeImg(listing?.seller?.avatar?.url);
 
   const dot = `<span class="h-2 w-2 shrink-0 rounded-full ${style.dot}" aria-hidden="true"></span>`;
 
@@ -127,11 +123,7 @@ export function listingCardHTML(listing) {
         ${
           sellerName
             ? `<div class="hidden items-center gap-2 border-t border-brand-border pt-3 text-xs text-brand-muted sm:mt-auto sm:flex">
-                 ${
-                   sellerAvatar
-                     ? `<img src="${escapeAttr(sellerAvatar)}" alt="" class="h-5 w-5 rounded-full object-cover" loading="lazy" />`
-                     : `<span class="h-5 w-5 rounded-full bg-slate-200" aria-hidden="true"></span>`
-                 }
+                 ${avatarHTML(listing?.seller?.avatar?.url, "h-5 w-5")}
                  <span class="truncate">${escapeHtml(sellerName)}</span>
                </div>`
             : ""
@@ -140,6 +132,29 @@ export function listingCardHTML(listing) {
     </a>
   `;
 }
+
+const BID_CARD_CLASSES =
+  "card card-pad flex gap-3 items-center border border-brand-border hover:border-brand-accent transition-colors";
+
+/** Label and badge colours for each bid status from enrichBidsWithStatus. */
+const BID_STATUS = {
+  won: {
+    label: "Won",
+    classes: "bg-emerald-100 text-emerald-800 border-emerald-200",
+  },
+  lost: {
+    label: "Lost",
+    classes: "bg-slate-100 text-slate-600 border-slate-200",
+  },
+  leading: {
+    label: "Leading",
+    classes: "bg-blue-100 text-blue-800 border-blue-200",
+  },
+  outbid: {
+    label: "Outbid",
+    classes: "bg-amber-100 text-amber-800 border-amber-200",
+  },
+};
 
 // bidCardHTML
 /**
@@ -166,93 +181,25 @@ export function bidCardHTML(bid) {
     listing?.endsAt || listing?.ends_at || listing?.deadline || null;
   const endsInText = endsAt ? formatTimeLeft(endsAt) : "";
 
-  // status badge based on `_status`
-  let statusLabel = "";
-  let statusClasses = "";
-
-  switch (bid?._status) {
-    case "won":
-      statusLabel = "Won";
-      statusClasses = "bg-emerald-100 text-emerald-800 border-emerald-200";
-      break;
-    case "lost":
-      statusLabel = "Lost";
-      statusClasses = "bg-slate-100 text-slate-600 border-slate-200";
-      break;
-    case "leading":
-      statusLabel = "Leading";
-      statusClasses = "bg-blue-100 text-blue-800 border-blue-200";
-      break;
-    case "outbid":
-      statusLabel = "Outbid";
-      statusClasses = "bg-amber-100 text-amber-800 border-amber-200";
-      break;
-    default:
-      statusLabel = "";
-      statusClasses = "";
-  }
-
-  const badgeHtml = statusLabel
-    ? `<span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${statusClasses}">
-         ${statusLabel}
+  const status = BID_STATUS[bid?._status];
+  const badgeHtml = status
+    ? `<span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${status.classes}">
+         ${status.label}
        </span>`
     : "";
 
-  if (!listingId) {
-    // Fallback non-clickable
-    return `
-            <article
-              class="card card-pad flex gap-3 items-center
-                    border border-brand-border
-                    hover:border-brand-accent
-                    transition-colors"
-            >
-          ${
-            thumbUrl
-              ? `<img src="${thumbUrl}" alt="${escapeAttr(thumbAlt)}" class="h-full w-full object-cover" />`
-              : `<div class="h-full w-full flex items-center justify-center text-xs text-brand-muted">No image</div>`
-          }
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <h3 class="font-semibold text-sm break-words">
-              ${escapeHtml(listingTitle)}
-            </h3>
-            ${badgeHtml}
-          </div>
-          <p class="text-sm text-brand-muted">
-            Bid: <span class="font-semibold">${amount} Credits</span>
-          </p>
-          ${
-            endsInText
-              ? `<p class="text-xs text-brand-muted">
-                   Ends in ${escapeHtml(endsInText)}
-                 </p>`
-              : ""
-          }
-          <p class="text-xs text-brand-muted">
-            Bid placed ${escapeHtml(timeText)}
-          </p>
-        </div>
-      </article>
-    `;
-  }
+  // A card without a listing id cannot link anywhere, so it renders as a plain article.
+  const open = listingId
+    ? `<a href="#/listing/${listingId}" class="${BID_CARD_CLASSES} no-underline hover:no-underline text-brand-accent">`
+    : `<article class="${BID_CARD_CLASSES}">`;
+  const close = listingId ? "</a>" : "</article>";
 
-  // Clickable card
   return `
-<a
-  href="#/listing/${listingId}"
-  class="card card-pad flex gap-3 items-center
-         border border-brand-border
-         hover:border-brand-accent
-         transition-colors
-         no-underline hover:no-underline text-brand-accent"
->
-
+    ${open}
       <div class="h-16 w-16 rounded-md overflow-hidden bg-slate-200 flex-shrink-0">
         ${
           thumbUrl
-            ? `<img src="${thumbUrl}" alt="${escapeAttr(thumbAlt)}" class="h-full w-full object-cover" />`
+            ? `<img src="${escapeAttr(thumbUrl)}" alt="${escapeAttr(thumbAlt)}" class="h-full w-full object-cover" />`
             : `<div class="h-full w-full flex items-center justify-center text-xs text-brand-muted">No image</div>`
         }
       </div>
@@ -277,6 +224,6 @@ export function bidCardHTML(bid) {
           Bid placed ${escapeHtml(timeText)}
         </p>
       </div>
-    </a>
+    ${close}
   `;
 }

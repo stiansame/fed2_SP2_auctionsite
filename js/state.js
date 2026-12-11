@@ -1,5 +1,5 @@
 import { apiGet } from "./api.js";
-import { showToast } from "./ui.js";
+import { showToast } from "./components/toast.js";
 
 const KEY = "auction_auth_v2";
 
@@ -42,7 +42,7 @@ export function getAuth() {
 // setAuth
 /**
  * Stores the auth token and user in localStorage, resetting credit.
- * @param {{ token: string, user?: Object }} param0 - Auth payload with token and user info.
+ * @param {{ token: string, user?: Object }} options - Auth payload with token and user info.
  * @returns {void}
  */
 export function setAuth({ token, user }) {
@@ -102,7 +102,6 @@ export function logout() {
 // maybeRefreshCredit
 /**
  * Optionally refreshes the user's profile and credit if logged in.
- * @async
  * @returns {Promise<number | null>} Latest credit value, or null if unavailable.
  */
 export async function maybeRefreshCredit() {

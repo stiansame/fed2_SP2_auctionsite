@@ -1,11 +1,7 @@
 import { apiGet } from "../api.js";
-import {
-  hideFeedback,
-  showFeedback,
-  setHomeViewState,
-  isEnded,
-  setPageTitle,
-} from "../ui.js";
+import { hideFeedback, showFeedback } from "../components/feedback.js";
+import { isListingEnded } from "../utils/auction.js";
+import { setPageTitle } from "../layout.js";
 import { listingCardHTML } from "../components/listingCard.js";
 
 const PAGE_SIZE = 9;
@@ -14,7 +10,6 @@ let scrollHandlerAttached = false;
 // homePage
 /**
  * Initializes the home page: search, filters, pagination, and listing grid.
- * @async
  * @returns {Promise<void>}
  */
 export async function homePage() {
@@ -31,6 +26,11 @@ export async function homePage() {
   const loadMoreBtn = document.getElementById("load-more-btn");
   const backToTopBtn = document.getElementById("back-to-top-btn");
   const filterPills = document.getElementById("filter-pills");
+  const viewEls = {
+    loadingEl: document.getElementById("listings-loading"),
+    gridEl: grid,
+    emptyEl: document.getElementById("listings-empty"),
+  };
 
   if (!grid || !form) return;
 
@@ -157,7 +157,6 @@ export async function homePage() {
   // loadListings
   /**
    * Loads listings from the API and updates the grid and controls.
-   * @async
    * @param {{ reset?: boolean }} [options={}] - Whether to reset the grid before loading.
    * @returns {Promise<void>}
    */
@@ -172,7 +171,11 @@ export async function homePage() {
 
     if (reset) {
       grid.innerHTML = "";
-      setHomeViewState({ loading: true, hasResults: true, showEmpty: false });
+      setHomeViewState(viewEls, {
+        loading: true,
+        hasResults: true,
+        showEmpty: false,
+      });
     } else if (loadMoreBtn) {
       loadMoreBtn.disabled = true;
       loadMoreBtn.textContent = "Loading…";
@@ -244,7 +247,7 @@ export async function homePage() {
           loadMoreBtn.disabled = false;
           loadMoreBtn.textContent = "Load more";
         }
-        setHomeViewState({
+        setHomeViewState(viewEls, {
           loading: false,
           hasResults: false,
           showEmpty: true,
@@ -270,7 +273,7 @@ export async function homePage() {
         }
       }
 
-      setHomeViewState({
+      setHomeViewState(viewEls, {
         loading: false,
         hasResults: true,
         showEmpty: false,
@@ -285,7 +288,11 @@ export async function homePage() {
         loadMoreBtn.textContent = "Load more";
       }
 
-      setHomeViewState({ loading: false, hasResults: false, showEmpty: true });
+      setHomeViewState(viewEls, {
+        loading: false,
+        hasResults: false,
+        showEmpty: true,
+      });
       showFeedback(err?.message || "Something went wrong.");
     }
   }
@@ -302,11 +309,7 @@ export async function homePage() {
 function matchesStatus(listing, status) {
   if (status === "all") return true;
 
-  const endsAt = listing?.endsAt || listing?.ends_at || listing?.deadline;
-  const hasFlag = typeof listing?._active === "boolean";
-
-  // Trust Noroff's _active if present; otherwise derive from date
-  const isActive = hasFlag ? listing._active : !isEnded(endsAt);
+  const isActive = !isListingEnded(listing);
 
   if (status === "active") return isActive;
   if (status === "ended") return !isActive;
@@ -423,4 +426,20 @@ function mapSort(value) {
     default:
       return { sortKey: "created", sortOrder: "desc" };
   }
+}
+
+// setHomeViewState
+/**
+ * Toggles the loading, results and empty-state elements on the home view.
+ * @param {{ loadingEl: HTMLElement | null, gridEl: HTMLElement | null, emptyEl: HTMLElement | null }} els - Home view elements.
+ * @param {{ loading?: boolean, hasResults?: boolean, showEmpty?: boolean }} state - Home view state flags.
+ * @returns {void}
+ */
+function setHomeViewState(
+  { loadingEl, gridEl, emptyEl },
+  { loading = false, hasResults = true, showEmpty = false } = {},
+) {
+  loadingEl?.classList.toggle("hidden", !loading);
+  gridEl?.classList.toggle("hidden", loading || !hasResults);
+  emptyEl?.classList.toggle("hidden", !showEmpty);
 }

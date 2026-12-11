@@ -6,7 +6,6 @@ import { maybeRefreshCredit } from "./state.js";
 // boot
 /**
  * Bootstraps the app: renders the header, refreshes credit, and starts the router.
- * @async
  * @returns {Promise<void>}
  */
 async function boot() {
