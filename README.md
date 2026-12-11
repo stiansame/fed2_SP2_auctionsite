@@ -75,7 +75,7 @@ Netlify runs `npm run build` and publishes `dist/`. `VITE_NOROFF_API_KEY` is set
 - [x] A logged-in user can bid on other users' listings and see the bids on a listing.
 - [x] A visitor can search and browse listings without logging in.
 
-**Extras**
+**🔔 Bells & Whistles 🎵**
 
 - [x] Profile pages with your listings, auctions you have won and your bid history with won, lost, leading and outbid status.
 - [x] Edit and delete your own listings.
